@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>150 Things I Love About You</title>
+<style>
+    body {
+        font-family: 'Poppins', sans-serif;
+        margin: 0;
+        background: linear-gradient(to bottom right, #ffdde1, #ee9ca7);
+        overflow-x: hidden;
+    }
+    /* Landing Page */
+    .landing {
+        height: 100vh;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        text-align: center;
+        color: white;
+    }
+    h1 {
+        font-size: 3em;
+        margin-bottom: 20px;
+    }
+    button {
+        padding: 12px 25px;
+        font-size: 1.2em;
+        background: white;
+        color: #ee9ca7;
+        border: none;
+        border-radius: 25px;
+        cursor: pointer;
+        transition: 0.3s;
+    }
+    button:hover {
+        background: #ffe4ec;
+    }
+    /* List Page */
+    .list-page {
+        display: none;
+        padding: 20px;
+        max-width: 800px;
+        margin: auto;
+        color: #333;
+    }
+    .thing {
+        font-size: 1.2em;
+        margin: 15px 0;
+        opacity: 0;
+        transform: translateY(20px);
+        transition: opacity 0.8s ease, transform 0.8s ease;
+    }
+    .show {
+        opacity: 1;
+        transform: translateY(0);
+    }
+    /* Ending */
+    .ending {
+        text-align: center;
+        font-size: 2em;
+        margin-top: 50px;
+        color: #d63384;
+    }
+    /* Floating hearts animation */
+    .heart {
+        position: fixed;
+        bottom: -10px;
+        font-size: 20px;
+        animation: float 5s linear infinite;
+        color: rgba(255,255,255,0.8);
+    }
+    @keyframes float {
+        0% { transform: translateY(0) rotate(0deg); opacity: 1; }
+        100% { transform: translateY(-800px) rotate(360deg); opacity: 0; }
+    }
+</style>
+</head>
+<body>
+
+<div class="landing">
+    <h1>150 Things I Love About You ❤️</h1>
+    <button onclick="startList()">Click to Begin</button>
+</div>
+
+<div class="list-page" id="listPage">
+    <div id="list"></div>
+    <div class="ending" id="ending"></div>
+</div>
+
+<script>
+    // Floating hearts generator
+    function createHeart() {
+        const heart = document.createElement('div');
+        heart.classList.add('heart');
+        heart.textContent = '💖';
+        heart.style.left = Math.random() * 100 + 'vw';
+        heart.style.animationDuration = (3 + Math.random() * 2) + 's';
+        document.body.appendChild(heart);
+        setTimeout(() => heart.remove(), 5000);
+    }
+    setInterval(createHeart, 500);
+
+    const things = [
+`you are soo caring 💗`,
+`you are too funny 😂`,
+`you are very kind and trustworthy person 🫶`,
+`you are way intelligent`,
+`you have great singing skills🫠`,
+`you play instruments very well🫠`,
+`you roast reallyy well🫡`,
+`you are greattt speaker 💯`,
+`your body language 🥰`,
+`your command on words`,
+`when you explain some topics`,
+`when you give advice 💖`,
+`when you share some of your experience (like public experience, remember that train stories, Egypt stories, your childhood, your day-to-day activities) 🥰`,
+`your political knowledge`,
+`your views on different topics of life 👏`,
+`your convincing power`,
+`your signature (classic) 🫶🫶🫶`,
+`your sarcasm`,
+`your humor 🤣`,
+`the way u respect every female`,
+`when you speak in that south Indian accent (100% literacy sir)`,
+`when you make false things to make me jealous (yaa sometimes I like but not always🙂‍↕🙂‍↕)`,
+`your hands`,
+`your smile plus those vampire teeth`,
+`your productivity 🫡🫡🫡`,
+`your voice (specially when u are sick slightly it sounds too sexxyyy) 🫠🫠`,
+`your leadership`,
+`your nature`,
+`the way you treat me`,
+`the way you care for me`,
+`the small things you do for me`,
+`when you fill my bottle`,
+`when you order food for me (kafi khaa liya tere paise seh 😂)`,
+`the son you are`,
+`the brother to all your behans you are`,
+`the male friend every female deserves`,
+`your confidence`,
+`the way you make me laugh 😃`,
+`the way u don't make me feel less when I am with you`,
+`the motivation you give me`,
+`the MAN you are`,
+`when you pick flowers for me(bade time seh diye nahi he 😚)`,
+`the bandar 🐒 you are`,
+`when you say suvar to me`,
+`when you ask ki nava gai keh nai`,
+`when you post me on Instagram`,
+`when you made that interview happen (heheehehe)`,
+`when you do small tarif and make me blush and pachi you will say haa jooo ketli fulay gai`,
+`when you make sure I eat first`,
+`the mental support you gave me when my family knew about us`,
+`your eyes`,
+`your arms`,
+`your laugh`,
+`when we sit together in class`,
+`when you said yoda to bina mam`,
+`when you tease me`,
+`when you do sexxy talk with me`,
+`the way you manage things`,
+`the respect you give your mother`,
+`the respect you give me`,
+`when you gave me chocolate on my periods specially lene gaya tha tu 😘`,
+`the understanding you show me everyday`,
+`the way you look at me`,
+`our photos`,
+`the small drawings you do in page in ongoing lectures`,
+`the way you kiss me`,
+`YOU (yess I love youuu)`,
+`when u get jealous`,
+`when you say jelly bitch to me`,
+`when you throw sassy attitude`,
+`the way you talk to me on public`,
+`the way you talk about me to your friends`,
+`your loyalty`,
+`your commitment`,
+`the way you love my body`,
+`the way you make me feel safest`,
+`the way I am soo comfortable with you`,
+`your protective side towards me`,
+`the way people love and respect you`,
+`when you achieve something and you tell me!! That joy and happiness on your face is everything!`,
+`the trust you have on me`,
+`the way you trust me sooo much`,
+`when you talk about US`,
+`when you talk about OUR FUTURE`,
+`when you try to fix things in our relationship`,
+`the way you adore me and when you answer my dumb hypothetical questions which I got from Instagram 😂😂`,
+`what love you more you write in text`,
+`that kissii you give me in video call`,
+`your gifts`,
+`your achievements`,
+`those school stories`,
+`the fliter thing you do in vc`,
+`teri cringe harkateh`,
+`mental peace you give me`,
+`your support`,
+`small gestures you do to me`,
+`that kidd you become when I am with you (please never stop that 💖)`,
+`the kidd you let me be when I am with you`,
+`that anger too (that I also like)`,
+`all your flaws and mistakes because that makes you, YOU and yess I love youu in every version and every behavior. I love you sooo much that writing 100 things is also very little, I have sooo much more to write! (So I am writing 50 things more😁😁)`,
+`when you say gagu to me`,
+`when you say rani banai ne rakhis`,
+`our senseless talks`,
+`our intense talks about life`,
+`our telepathy`,
+`your dimples`,
+`when you are working on Mac`,
+`your canva skills`,
+`your LinkedIn`,
+`your goals, your discipline and that fire 🔥`,
+`when you sometimes click photos of me`,
+`when you are like chal photos padaiye`,
+`the way my small text for you matters`,
+`when you say sorry when you know I was upset`,
+`when you automatically knows ki I am mad`,
+`the way you love me even when you are tired`,
+`the way you make me laugh when I am tired`,
+`those reels you send me`,
+`those boundaries you maintain with your female friends`,
+`the way you get hard soo easily (hehe)`,
+`when you tell me what your mother said about me`,
+`when you talk about your family`,
+`when you give me some task`,
+`when you say I did something wrong`,
+`when you teach me`,
+`when you try to stay calm even when I am annoying`,
+`my bondi ka laddu`,
+`those late night talks`,
+`the u ask me for my opinion`,
+`the you help others`,
+`the you talk about things you lovee`,
+`your music preference`,
+`when you wear pink/black/white shirt`,
+`when you show people your power`,
+`you stay grounded`,
+`you don't throw attitude on people`,
+`you try your 101%`,
+`bhakri paglu u are`,
+`purva paglu u are`,
+`when you run slow then me(kabhi jitne hi nahi diya 😭)`,
+`when you are soo tough to people outside but when you are with me the soft omii the inner omii you show me`,
+`your events`,
+`stage paglu you are`,
+`your kathiyawadi accent (amuk vaar aaj)`,
+`when you kissed me in campus`,
+`the way you make plans on your own`,
+`mehntu insaan you are`,
+`local train ma besis concept`,
+`your typing speed`,
+`everything! 💗💗💗 this suvar loves his bandar alott`
+    ];
+
+    function startList() {
+        document.querySelector('.landing').style.display = 'none';
+        document.getElementById('listPage').style.display = 'block';
+        showNextThing();
+    }
+
+    let i = 0;
+    function showNextThing() {
+        if (i < things.length) {
+            const item = document.createElement('div');
+            item.classList.add('thing');
+            item.textContent = `${i+1}. ${things[i]}`;
+            document.getElementById('list').appendChild(item);
+            setTimeout(() => item.classList.add('show'), 50);
+            i++;
+            setTimeout(showNextThing, 300);
+        } else {
+            document.getElementById('ending').textContent = "And I’ll keep finding more reasons 💖 Happy Birthday OM my gagu!";
+        }
+    }
+</script>
+
+</body>
+</html>
